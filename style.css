@@ -456,3 +456,9 @@ border-radius:8px;
 .rating-options label:hover,.rating-options label:hover~label,.rating-options input:checked~label{color:#ff4d4d}
 .rating-options input:focus-visible+label{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .live-reader-review .stars{font-size:20px;letter-spacing:0;text-transform:none}
+
+/* Accessible linked feature cards */
+.feature-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.feature-link:focus-visible{outline:3px solid #ff5e55;outline-offset:5px}
+.feature-cta{display:inline-block;margin-top:18px;color:#ff7770;font-weight:700;font-size:15px}
+.feature-link:hover .feature-cta{text-decoration:underline}
