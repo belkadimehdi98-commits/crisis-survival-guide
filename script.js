@@ -4,8 +4,11 @@
   const list = document.getElementById('comments-list');
   const state = document.getElementById('comments-state');
   const status = document.getElementById('comment-status');
+  const carousel = document.getElementById('review-carousel');
   const button = form.querySelector('button[type="submit"]');
   let comments = [];
+  let noticeTimer;
+  function clearNoticeSoon() { clearTimeout(noticeTimer); noticeTimer = setTimeout(() => notify(''), 3500); }
   let receipts = {};
   try { receipts = JSON.parse(localStorage.getItem('crisis-comment-receipts') || '{}') || {}; } catch {}
   function notify(message, error = false) { status.textContent = message; status.dataset.error = String(error); }
@@ -18,10 +21,11 @@
   }
   function render() {
     list.replaceChildren();
-    state.textContent = comments.length ? '' : 'Be the first to share your thoughts.';
+    state.textContent = '';
+    carousel.querySelectorAll('.live-reader-review').forEach(node => node.remove());
     for (const comment of comments) {
       const card = document.createElement('article');
-      card.className = 'reader-comment';
+      card.className = 'testimonial-card live-reader-review';
       const author = document.createElement('strong');
       author.textContent = comment.name + (comment.location ? ', ' + comment.location : '');
       const time = document.createElement('time');
@@ -29,7 +33,16 @@
       time.textContent = new Date(comment.createdAt).toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'});
       const message = document.createElement('p');
       message.textContent = comment.message;
-      card.append(author, time, message);
+      const stars = document.createElement('p');
+      stars.className = 'stars';
+      stars.textContent = 'Reader comment';
+      const quote = document.createElement('p');
+      quote.className = 'reader-review-message';
+      quote.textContent = '“' + comment.message + '”';
+      const byline = document.createElement('span');
+      byline.className = 'author';
+      byline.textContent = '— ' + author.textContent;
+      card.append(stars, quote, byline, time);
       if (receipts[comment.id]) {
         const remove = document.createElement('button');
         remove.type = 'button';
@@ -41,12 +54,12 @@
             await request('DELETE', {id:comment.id, receipt:receipts[comment.id]});
             delete receipts[comment.id]; saveReceipts();
             comments = comments.filter(c => c.id !== comment.id); render();
-            notify('Your comment was removed.');
+            notify('Your comment was removed.'); clearNoticeSoon();
           } catch (error) { notify(error.message, true); remove.disabled = false; }
         });
         card.append(remove);
       }
-      list.append(card);
+      carousel.prepend(card);
     }
   }
   async function load() {
@@ -63,7 +76,8 @@
       receipts[data.comment.id] = data.receipt; saveReceipts();
       comments = [data.comment, ...comments.filter(c => c.id !== data.comment.id)].slice(0, 50);
       render(); form.reset();
-      notify('Thank you. Your comment has been published.');
+      notify('Comment published.'); clearNoticeSoon();
+      carousel.scrollTo({left:0,behavior:'smooth'});
     } catch (error) { notify(error.message, true); }
     finally { button.disabled = false; button.textContent = 'Post Comment'; }
   });
