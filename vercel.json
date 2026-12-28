@@ -1,18 +1,8 @@
 {
   "framework": null,
-  "buildCommand": "if [ \"$VERCEL_ENV\" = \"production\" ]; then node scripts/upload-private-guide.mjs; fi",
   "installCommand": "npm install --no-audit --no-fund",
   "outputDirectory": ".",
   "headers": [
-    {
-      "source": "/guide.pdf",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
     {
       "source": "/download.html",
       "headers": [
@@ -27,6 +17,19 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex,nofollow,noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/guide.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex,nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     }
