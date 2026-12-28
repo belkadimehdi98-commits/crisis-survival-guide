@@ -14,12 +14,11 @@ if (!process.env.BLOB_READ_WRITE_TOKEN) {
   }
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   const existing = await get(destination, { access: 'private', useCache: false });
-  if (existing) {
-    throw new Error('Private destination already exists. Refusing to overwrite an existing ebook.');
+  if (!existing) {
+    await put(destination, bytes, {
+      access: 'private', contentType: 'application/pdf', addRandomSuffix: false,
+    });
   }
-  const blob = await put(destination, bytes, {
-    access: 'private', contentType: 'application/pdf', addRandomSuffix: false,
-  });
   const verified = await get(destination, { access: 'private', useCache: false });
   if (!verified || verified.statusCode !== 200 || !verified.stream) {
     throw new Error('Upload completed but private read-back verification failed.');
