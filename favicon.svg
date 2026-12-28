@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Crisis Survival Guide</title>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="#0b1019"/>
+  <path d="M29.2 12.8c1.25-2.15 4.35-2.15 5.6 0L53 44.4a3.2 3.2 0 0 1-2.8 4.8H13.8a3.2 3.2 0 0 1-2.8-4.8Z" fill="#ffb24c"/>
+  <path d="M32 23v12" stroke="#0b1019" stroke-width="5.6" stroke-linecap="round"/>
+  <circle cx="32" cy="42" r="3" fill="#0b1019"/>
+</svg>
