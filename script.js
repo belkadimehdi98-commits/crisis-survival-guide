@@ -42,7 +42,7 @@
       const byline = document.createElement('span');
       byline.className = 'author';
       byline.textContent = '— ' + author.textContent;
-      card.append(stars, quote, byline, time);
+      card.append(stars, quote, byline);
       if (receipts[comment.id]) {
         const remove = document.createElement('button');
         remove.type = 'button';
