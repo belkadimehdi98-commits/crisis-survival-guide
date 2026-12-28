@@ -183,17 +183,24 @@ Learn the critical mistakes people make in the first hours of a crisis.</p>
 
 <h3>Leave a Comment</h3>
 
-<form class="comment-form">
-
-<input type="text" placeholder="Your name" required>
-
-<textarea placeholder="Share your thoughts about the guide..." required></textarea>
-
+<form class="comment-form" id="comment-form">
+<label for="comment-name">Your name</label>
+<input id="comment-name" name="name" type="text" placeholder="Your name" maxlength="60" required autocomplete="nickname">
+<label for="comment-location">City, county or country <span class="comment-optional">(optional)</span></label>
+<input id="comment-location" name="location" type="text" placeholder="e.g. London, United Kingdom" maxlength="80" autocomplete="off">
+<label for="comment-message">Your comment</label>
+<textarea id="comment-message" name="message" placeholder="Share your thoughts about the guide..." minlength="10" maxlength="1000" required></textarea>
+<div class="comment-trap" aria-hidden="true"><label for="comment-website">Website (leave blank)</label><input id="comment-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="comment-note">Your name, optional location and comment will be public. Please do not include private details. <a href="privacy.html">Privacy policy</a>.</p>
 <button type="submit">Post Comment</button>
-
+<p id="comment-status" class="comment-status" role="status" aria-live="polite"></p>
 </form>
-
-<div class="future-comments"></div>
+<div class="future-comments">
+<h3>Reader comments</h3>
+<p id="comments-state" class="comment-note" role="status">Loading comments…</p>
+<div id="comments-list" aria-live="polite"></div>
+<p class="comment-note"><a href="contact.html">Report a comment or request removal</a></p>
+</div>
 
 </div>
 
@@ -231,12 +238,7 @@ Instant download • Secure payment • Read on any device
 
 <script>
 
-const form = document.querySelector(".comment-form");
 
-form.addEventListener("submit", function(e) {
-e.preventDefault();
-alert("Comments are temporarily unavailable while we fix a small technical issue. Please check back soon.");
-});
 
 const grid = document.querySelector(".testimonial-grid");
 const leftBtn = document.querySelector(".left");
@@ -251,3 +253,6 @@ grid.scrollBy({ left: -380, behavior: "smooth" });
 };
 
 </script>
+<script src="script.js" defer></script>
+</body>
+</html>

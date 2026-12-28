@@ -418,3 +418,21 @@ border-radius:8px;
 }
 
 }
+
+/* Persistent reader comments */
+.comment-section,.comment-form input,.comment-form textarea{box-sizing:border-box}
+.comment-form label{display:block;color:#e5e7eb;font-size:14px;font-weight:600;margin:0 0 7px}
+.comment-optional,.comment-note{font-size:13px;font-weight:400;color:#9ca3af;line-height:1.55}
+.comment-form input,.comment-form textarea{border:1px solid #263244;font-size:16px;outline:none}
+.comment-form input:focus,.comment-form textarea:focus{border-color:#ff5e55;box-shadow:0 0 0 2px #ff5e5533}
+.comment-form button:disabled{opacity:.55;cursor:wait}
+.comment-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.comment-note a{color:#fca5a5;text-decoration:underline}
+.comment-status{min-height:1.3em;font-size:14px;color:#a7f3d0;margin:12px 0 0}
+.comment-status[data-error="true"]{color:#fca5a5}
+.future-comments{margin-top:42px;border-top:1px solid #263244;padding-top:24px}
+.reader-comment{background:#111827;border:1px solid #263244;border-radius:12px;padding:18px 20px;margin:12px 0;overflow-wrap:anywhere}
+.reader-comment strong{color:#f3f4f6;display:block;font-size:15px}
+.reader-comment time{color:#9ca3af;font-size:12px;display:block;margin-top:5px}
+.reader-comment p{color:#d1d5db;line-height:1.65;white-space:pre-wrap;margin:12px 0 0}
+.reader-comment button{display:inline-block;background:transparent;border:0;color:#fca5a5;font:inherit;font-size:12px;margin-top:12px;padding:0;cursor:pointer;text-decoration:underline}
