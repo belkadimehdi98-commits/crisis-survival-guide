@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>Crisis Survival Guide</title>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="#0b1019"/>
-  <path d="M29.2 12.8c1.25-2.15 4.35-2.15 5.6 0L53 44.4a3.2 3.2 0 0 1-2.8 4.8H13.8a3.2 3.2 0 0 1-2.8-4.8Z" fill="#ffb24c"/>
-  <path d="M32 23v12" stroke="#0b1019" stroke-width="5.6" stroke-linecap="round"/>
-  <circle cx="32" cy="42" r="3" fill="#0b1019"/>
+  <title>Crimson 72 — Crisis Survival Guide</title>
+  <rect width="64" height="64" rx="14" fill="#10131e"/>
+  <circle cx="32" cy="32" r="26" fill="#181827" stroke="#fd392e" stroke-width="2"/>
+  <path d="M7 32H57M11 20H53M11 44H53M32 6C11 18 11 46 32 58M32 6C53 18 53 46 32 58" stroke="#fc392e" opacity=".35" fill="none"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="900" font-style="italic" fill="#ff4034" stroke="#10131e" stroke-width="1.2" paint-order="stroke">72</text>
 </svg>
