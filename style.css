@@ -446,3 +446,13 @@ border-radius:8px;
 .comment-status:empty{display:none}
 .future-comments{border:0;padding:0;margin-top:12px}
 .future-comments #comments-list:empty{display:none}
+
+/* Interactive 1–5 star rating, consistent with the review carousel. */
+.rating-field{border:0;margin:0 0 18px;padding:0;min-width:0}
+.rating-field legend{font-size:14px;font-weight:600;color:#e5e7eb;margin-bottom:8px}
+.rating-options{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px}
+.rating-options input{position:absolute;opacity:0;width:1px;height:1px}
+.rating-options label{font-size:32px;line-height:1.2;color:#64748b;cursor:pointer;transition:color .15s}
+.rating-options label:hover,.rating-options label:hover~label,.rating-options input:checked~label{color:#ff4d4d}
+.rating-options input:focus-visible+label{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.live-reader-review .stars{font-size:20px;letter-spacing:0;text-transform:none}
