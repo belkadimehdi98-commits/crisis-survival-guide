@@ -10,6 +10,13 @@
 <meta property="og:description" content="A practical digital guide to preparing for the first 72 hours of a crisis.">
 <meta property="og:url" content="https://crisis-survival-guide.vercel.app/">
 <meta property="og:image" content="https://crisis-survival-guide.vercel.app/book-cover.jpg">
+<script>
+  // Start fresh page loads at the top; preserve intentional anchor navigation.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', () => {
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  });
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
