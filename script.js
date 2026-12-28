@@ -23,7 +23,7 @@
     list.replaceChildren();
     state.textContent = '';
     carousel.querySelectorAll('.live-reader-review').forEach(node => node.remove());
-    for (const comment of comments) {
+    for (const comment of [...comments].reverse()) {
       const card = document.createElement('article');
       card.className = 'testimonial-card live-reader-review';
       const author = document.createElement('strong');
@@ -35,7 +35,7 @@
       message.textContent = comment.message;
       const stars = document.createElement('p');
       stars.className = 'stars';
-      stars.textContent = 'Reader comment';
+      stars.textContent = Number.isInteger(comment.rating) && comment.rating >= 1 && comment.rating <= 5 ? '★'.repeat(comment.rating) + '☆'.repeat(5 - comment.rating) : 'Reader comment';
       const quote = document.createElement('p');
       quote.className = 'reader-review-message';
       quote.textContent = '“' + comment.message + '”';
@@ -59,7 +59,7 @@
         });
         card.append(remove);
       }
-      carousel.prepend(card);
+      carousel.append(card);
     }
   }
   async function load() {
@@ -77,7 +77,8 @@
       comments = [data.comment, ...comments.filter(c => c.id !== data.comment.id)].slice(0, 50);
       render(); form.reset();
       notify('Comment published.'); clearNoticeSoon();
-      carousel.scrollTo({left:0,behavior:'smooth'});
+      const latest = carousel.querySelector('.live-reader-review');
+      latest?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
     } catch (error) { notify(error.message, true); }
     finally { button.disabled = false; button.textContent = 'Post Comment'; }
   });
