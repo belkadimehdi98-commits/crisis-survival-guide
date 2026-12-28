@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": null,
+  "buildCommand": "if [ \"$VERCEL_ENV\" = \"production\" ]; then node scripts/upload-private-guide.mjs; fi",
   "installCommand": "npm install --no-audit --no-fund",
   "outputDirectory": ".",
   "headers": [
