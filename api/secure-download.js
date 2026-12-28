@@ -1,6 +1,6 @@
 import { get } from '@vercel/blob';
 
-const EXPECTED_PAYMENT_LINK = 'plink_1T8VZW50pz2SntAR7UKEXoSo';
+const EXPECTED_PAYMENT_LINK = 'plink_1UrbO050pz2SntARiDqCwaLI';
 const PRIVATE_PDF = 'private/72-hour-crisis-survival-guide.pdf';
 const SESSION_PATTERN = /^cs_(?:live|test)_[a-zA-Z0-9]{12,}$/;
 
@@ -18,13 +18,13 @@ export default async function handler(req, res) {
   if (typeof sessionId !== 'string' || !SESSION_PATTERN.test(sessionId)) {
     return res.status(400).json({ error: 'A valid payment session is required.' });
   }
-  if (!process.env.STRIPE_SECRET_KEY || !process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!process.env.STRIPE_TEST_SECRET_KEY || !process.env.BLOB_READ_WRITE_TOKEN) {
     console.error('Download service is missing a required server-side credential.');
     return res.status(503).json({ error: 'Download temporarily unavailable.' });
   }
   try {
     const response = await fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(sessionId), {
-      headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY },
+      headers: { Authorization: 'Bearer ' + process.env.STRIPE_TEST_SECRET_KEY },
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) {
@@ -34,7 +34,7 @@ export default async function handler(req, res) {
       throw new Error('Stripe session retrieval failed: HTTP ' + response.status);
     }
     const session = await response.json();
-    if (session.id !== sessionId || session.mode !== 'payment' || session.payment_status !== 'paid' || session.status !== 'complete' || session.payment_link !== EXPECTED_PAYMENT_LINK || session.amount_total !== 900 || session.currency?.toLowerCase() !== 'eur' || session.livemode !== true) {
+    if (session.id !== sessionId || session.mode !== 'payment' || session.payment_status !== 'paid' || session.status !== 'complete' || session.payment_link !== EXPECTED_PAYMENT_LINK || session.amount_total !== 900 || session.currency?.toLowerCase() !== 'eur' || session.livemode !== false) {
       return res.status(403).json({ error: 'A completed €9 purchase is required.' });
     }
     const blob = await get(PRIVATE_PDF, { access: 'private', useCache: false });
